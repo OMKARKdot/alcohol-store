@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>LiquorMart | Online Alcohol Store</title>
+      <link rel="stylesheet" href="style.css">
+      
+    
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="navbar">
+    <div class="logo"> 🍺 BlackPearlLiquorMart</div>
+    <nav>
+        <!--search bar -->
+<div class="search-bar">
+    <input type="text" id="searchInput" placeholder="Search for products...">
+    <button onclick="searchProducts()",center>Search</button>
+        <a href="#">Home</a>
+        <a href="#beer">Beer</a>
+        <a href="#vodka">Vodka</a>
+        <a href="#rum">Rum</a>
+        <a href="#whisky">Whisky</a>
+        <a href="#scotch">Scotch</a>
+        <a href="#cart">Cart 🛒</a>
+    </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+    
+     <h1 style="color: rgb(255, 255, 255);
+    text-size-adjust: 4px 4px 8px #ffffff;">
+    BLACK PEARL LIQUOR</h1>
+
+    <h2>Fast delivery • Premium Brands • Best Prices</h2>
+    
+</section>
+<section> 
+    <h2 style="color: rgb(156, 0, 130); text-align: center;">Welcome to Black Pearl Liquor Mart - Your One-Stop Online Shop for Premium Alcohol!</h2>
+    <p style="color: rgb(0, 0, 0); text-align: center;">Discover a wide selection of top-quality spirits, beers, and wines at unbeatable prices. Enjoy fast and reliable delivery right to your doorstep. Whether you're celebrating a special occasion or simply unwinding after a long day, Black Pearl Liquor Mart has you covered. Browse our extensive collection and elevate your drinking experience today!</p>
+
+<!-- BEER SECTION -->
+<section id="beer" class="category">
+    <h2>🍻 Beers</h2>
+    <div class="products">
+        <div class="card">
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <link rel="stylesheet" href="style.css">
+            <h3 style="color: rgb(255, 252, 252);">Kingfisher</h3>
+            <img src="kingfisher1.jpg" alt="Product 1">
+            <p style="color: rgb(55, 184, 0);">₹180</p>
+            <button onclick="addToCart('Kingfisher',180)">Add to Cart</button>
+        </div>
+        <div class="card">
+            <img src="budweiser1.jpg" alt="Product 2">
+            <h3 style="color: rgb(255, 252, 252);">Budweiser</h3>
+            <p style="color: rgb(55, 184, 0);">₹220</p>
+            <button onclick="addToCart('Budweiser',220)">Add to Cart</button>
+        </div>
+        <div class="card">
+            <img src="heineken.avif" alt="Product 2">
+            <h3 style="color: rgb(255, 252, 252);">Heineken</h3>
+            <p style="color: rgb(55, 184, 0);">₹260</p>
+            <button onclick="addToCart('Heineken',260)">Add to Cart</button>
+        </div>
+        <div class="card">
+            <img src="bira.jpeg" alt="Product 2">
+            <h3 style="color: rgb(255, 252, 252);">Bira 91</h3>
+            <p style="color: rgb(55, 184, 0);">₹250</p>
+            <button onclick="addToCart('Bira 91',250)">Add to Cart</button>
+        </div>
+        <div class="card">
+            <img src="tuborg.jpeg" alt="Product 2">
+            <h3 style="color: rgb(255, 252, 252);">Tuborg</h3>
+            <p style="color: rgb(55, 184, 0);">₹180</p>
+            <button onclick="addToCart('Tuborg',180)">Add to Cart</button>
+        </div>
+        <div class="card">
+            <img src="carlsberg.jpeg" alt="Product 2">
+            <h3 style="color: rgb(255, 252, 252);">Carlsberg</h3>
+            <p style="color: rgb(55, 184, 0);">₹230</p>
+            <button onclick="addToCart('Carlsberg',230)">Add to Cart</button>
+        </div>
+    </div>
+</section>
+
+<!-- WHISKY SECTION -->
+<section id="whisky" class="category">
+    <h2>🥃 Whisky</h2>
+    <div class="products">
+        <div class="card">
+            <img src="royalstag.jpeg" alt="Product 2">
+            <h3 style="color: rgb(255, 252, 252);">Royal Stag</h3>
+            <p style="color: rgb(55, 184, 0);">₹750</p>
+            <button onclick="addToCart('Royal Stag',750)">Add to Cart</button>
+        </div>
+        <div class="card">
+            <img src="blenders pride.jpeg" alt="Product 2">
+            <h3 style="color: rgb(255, 252, 252);">Blenders Pride</h3>
+            <p style="color: rgb(55, 184, 0);">₹1200</p>
+            <button onclick="addToCart('Blenders Pride',1200)">Add to Cart</button>
+        </div>
+        <div class="card">
+            <img src="imperial.jpeg" alt="Product 2">
+            <h3 style="color: rgb(255, 252, 252);">Imperial Blue Whisky</h3>
+            <p style="color: rgb(55, 184, 0);">₹800</p>
+            <button onclick="addToCart('Imperial Blue Whisky',800)">Add to Cart</button>
+        </div>
+        <div class="card">
+            <img src="black dog.jpeg" alt="Product 2">
+            <h3 style="color: rgb(255, 252, 252);">Black Dog Reserve</h3>
+            <p style="color: rgb(55, 184, 0);">₹4000</p>
+            <button onclick="addToCart('Black Dog Reserve',4000)">Add to Cart</button>
+        </div>
+        <div class="card">
+            <img src="antiquity.jpg" alt="Product 2">
+            <h3 style="color: rgb(255, 252, 252);">Antiquity Blue Whisky</h3>
+            <p style="color: rgb(55, 184, 0);">₹2000</p>
+            <button onclick="addToCart('Antiquity Blue Whisky',2000)">Add to Cart</button>
+        </div>
+        <div class="card">
+            <img src="Paul John Brilliance.jpeg" alt="Product 2">
+            <h3 style="color: rgb(255, 252, 252);">Paul John Brilliance Whisky</h3>
+            <p style="color: rgb(55, 184, 0);">₹6230</p>
+            <button onclick="addToCart('Paul John Brilliance Whisky',6230)">Add to Cart</button>
+        </div>
+    </div>
+</section>
+
+<!-- SCOTCH SECTION -->
+<section id="scotch" class="category">
+    <h2>🥃 Scotch</h2>
+    <div class="products">
+        <div class="card">
+            <img src="johnnie walkar black.jpeg" alt="Product 2">
+            <h3 style="color: rgb(255, 252, 252);">Johnnie Walker Black</h3>
+            <p style="color: rgb(55, 184, 0);">₹3200</p>
+            <button onclick="addToCart('Johnnie Walker Black',3200)">Add to Cart</button>
+        </div>
+        <div class="card">
+            <img src="chivas regal.jpeg" alt="Product 2">
+            <h3 style="color: rgb(255, 252, 252);">Chivas Regal</h3>
+            <p style="color: rgb(55, 184, 0);">₹3800</p>
+            <button onclick="addToCart('Chivas Regal',3800)">Add to Cart</button>
+        </div>
+        <div class="card">
+            <img src="the glenwalk scotch.jpeg" alt="Product 2">
+            <h3 style="color: rgb(255, 252, 252);">The Glenwalk Scotch</h3>
+            <p style="color: rgb(55, 184, 0);">₹1600</p>
+            <button onclick="addToCart('The Glenwalk Scotch',1600)">Add to Cart</button>
+        </div>
+        <div class="card">
+            <img src="johnnie walker red label.jpeg" alt="Product 2">
+            <h3 style="color: rgb(255, 252, 252);">Johnnie Walker Red Label</h3>
+            <p style="color: rgb(55, 184, 0);">₹2830</p>
+            <button onclick="addToCart('Johnnie Walker Red Label',2830)">Add to Cart</button>
+        </div>
+        <div class="card">
+            <img src="Ballantine’s.jpeg" alt="Product 2">
+            <h3 style="color: rgb(255, 252, 252);">Ballantine’s</h3>
+            <p style="color: rgb(55, 184, 0);">₹5650</p>
+            <button onclick="addToCart('Ballantine’s',5650)">Add to Cart</button>
+        </div>
+        <div class="card">
+            <img src="Teacher’s Highland Cream.jpeg" alt="Product 2">
+            <h3 style="color: rgb(255, 252, 252);">Teacher’s Highland Cream</h3>
+            <p style="color: rgb(55, 184, 0);">₹2030</p>
+            <button onclick="addToCart('Teacher’s Highland Cream',2030)">Add to Cart</button>
+        </div>
+    </div>
+</section>
+<!-- RUMSECTION -->
+ <section id="RUM" class="category">
+    <h2>🥃 Rum</h2>
+    <div class="products">
+        <div class="card">
+            <img src="bacardi.jpeg" alt="Product 2">
+            <h3 style="color: rgb(255, 252, 252);">Bacardi</h3>
+            <p style="color: rgb(55, 184, 0);">₹1500</p>
+            <button onclick="addToCart('Bacardi',1500)">Add to Cart</button>
+        </div>
+        <div class="card">
+            <img src="captain morgan.jpeg" alt="Product 2">
+            <h3 style="color: rgb(255, 252, 252);">Captain Morgan</h3>
+            <p style="color: rgb(55, 184, 0);">₹1800</p>
+            <button onclick="addToCart('Captain Morgan',1800)">Add to Cart</button>
+        </div>
+        <div class="card">
+            <img src="old monk.jpeg" alt="Product 2">
+            <h3 style="color: rgb(255, 252, 252);">Old Monk</h3>
+            <p style="color: rgb(55, 184, 0);">₹900</p>
+            <button onclick="addToCart('Old Monk',900)">Add to Cart</button>
+        </div>
+        <div class="card">
+            <img src="malibu.jpeg" alt="Product 2">
+            <h3 style="color: rgb(255, 252, 252);">Malibu</h3>
+            <p style="color: rgb(55, 184, 0);">₹1600</p>
+            <button onclick="addToCart('Malibu',1600)">Add to Cart</button>
+        </div>
+        <div class="card">
+            <img src="ronrico.jpeg" alt="Product 2">
+            <h3 style="color: rgb(255, 252, 252);">Ronrico</h3>
+            <p style="color: rgb(55, 184, 0);">₹1400</p>
+            <button onclick="addToCart('Ronrico',1400)">Add to Cart</button>
+        </div>
+        <div class="card">
+            <img src
+
+<!-- CART -->
+<section id="cart" class="cart">
+    <h2>🛒 Cart</h2>
+    <ul id="cartItems"></ul>
+    <h3>Total: ₹<span id="total">0</span></h3>
+</section>
+
+<!-- PAYMENT -->
+<section class="payment">
+    <h2>💳 Payment Methods</h2>
+    <p>✔ UPI</p>
+    <p>✔ Credit / Debit Card</p>
+    <p>✔ Net Banking</p>
+    <p>✔ Cash on Delivery</p>
+    <button class="pay-btn">Proceed to Pay</button>
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>

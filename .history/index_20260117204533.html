@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>LiquorMart | Online Alcohol Store</title>
+      <link rel="stylesheet" href="style.css">
+    
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="navbar">
+    <div class="logo"> 🍺 BlackPearlLiquorMart</div>
+    <nav>
+        <a href="#">Home</a>
+        <a href="#beer">Beer</a>
+        <a href="#vodka">Vodka</a>
+        <a href="#rum">Rum</a>
+        <a href="#whisky">Whisky</a>
+        <a href="#scotch">Scotch</a>
+        <a href="#cart">Cart 🛒</a>
+    </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+    
+     <h1 style="color: rgb(0, 0, 0);
+    text-size-adjust: 4px 4px 8px #ffffff;">BLACK PEARL LIQUOR</h1>
+
+    <h2>Fast delivery • Premium Brands • Best Prices</h2>
+    <h3> <h1 style="color: rgb(0, 0, 0);">
+    Get your favorite spirits delivered to your doorstep!</h>
+</section>
+
+<!-- BEER SECTION -->
+<section id="beer" class="category">
+    <h2>🍻 Beers</h2>
+    <div class="products">
+        <div class="card">
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <link rel="stylesheet" href="style.css">
+            <h3 style="color: rgb(255, 252, 252);">Kingfisher</h3>
+            <img src="kingfisher1.jpg" alt="Product 1">
+            <p>₹180</p>
+            <button onclick="addToCart('Kingfisher',180)">Add to Cart</button>
+        </div>
+        <div class="card">
+            <img src="budweiser1.jpg" alt="Product 2">
+            <h3 style="color: rgb(255, 252, 252);">Budweiser</h3>
+            <p>₹220</p>
+            <button onclick="addToCart('Budweiser',220)">Add to Cart</button>
+        </div>
+        <div class="card">
+            <img src="heineken.avif" alt="Product 2">
+            <h3>Heineken</h3>
+            <p>₹260</p>
+            <button onclick="addToCart('Heineken',260)">Add to Cart</button>
+        </div>
+    </div>
+</section>
+
+<!-- WHISKY SECTION -->
+<section id="whisky" class="category">
+    <h2>🥃 Whisky</h2>
+    <div class="products">
+        <div class="card">
+            <img src="royalstag.jpeg" alt="Product 2">
+            <h3>Royal Stag</h3>
+            <p>₹750</p>
+            <button onclick="addToCart('Royal Stag',750)">Add to Cart</button>
+        </div>
+        <div class="card">
+            <img src="blenders pride.jpeg" alt="Product 2">
+            <h3>Blenders Pride</h3>
+            <p>₹1200</p>
+            <button onclick="addToCart('Blenders Pride',1200)">Add to Cart</button>
+        </div>
+    </div>
+</section>
+
+<!-- SCOTCH SECTION -->
+<section id="scotch" class="category">
+    <h2>🥃 Scotch</h2>
+    <div class="products">
+        <div class="card">
+            <img src="johnnie walkar black.jpeg" alt="Product 2">
+            <h3>Johnnie Walker Black</h3>
+            <p>₹3200</p>
+            <button onclick="addToCart('Johnnie Walker Black',3200)">Add to Cart</button>
+        </div>
+        <div class="card">
+            <img src="chivas regal.jpeg" alt="Product 2">
+            <h3>Chivas Regal</h3>
+            <p>₹3800</p>
+            <button onclick="addToCart('Chivas Regal',3800)">Add to Cart</button>
+        </div>
+    </div>
+</section>
+
+<!-- CART -->
+<section id="cart" class="cart">
+    <h2>🛒 Cart</h2>
+    <ul id="cartItems"></ul>
+    <h3>Total: ₹<span id="total">0</span></h3>
+</section>
+
+<!-- PAYMENT -->
+<section class="payment">
+    <h2>💳 Payment Methods</h2>
+    <p>✔ UPI</p>
+    <p>✔ Credit / Debit Card</p>
+    <p>✔ Net Banking</p>
+    <p>✔ Cash on Delivery</p>
+    <button class="pay-btn">Proceed to Pay</button>
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>

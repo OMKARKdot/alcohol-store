@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>LiquorMart | Online Alcohol Store</title>
+      <link rel="stylesheet" href="style.css">
+      
+    
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="navbar">
+    <div class="logo"> 🍺 BlackPearlLiquorMart</div>
+    <nav>
+        <!--Advanced Search Bar -->
+        <div class="search-container">
+            <div class="search-bar">
+                <input type="text" id="searchInput" placeholder="Search products by name..." onkeyup="liveSearch(this.value)">
+                <button class="search-btn" onclick="searchProducts()">🔍 Search</button>
+                <button class="clear-search-btn" onclick="clearSearch()" title="Clear Search">✕</button>
+            </div>
+            
+            <!-- Search Filters -->
+            <div class="search-filters">
+                <select id="categoryFilter" onchange="applyFilters()">
+                    <option value="">All Categories</option>
+                    <option value="beer">🍻 Beer</option>
+                    <option value="whisky">🥃 Whisky</option>
+                    <option value="scotch">🥃 Scotch</option>
+                    <option value="rum">🍹 Rum</option>
+                </select>
+                
+                <select id="priceFilter" onchange="applyFilters()">
+                    <option value="">All Prices</option>
+                    <option value="0-500">₹0 - ₹500</option>
+                    <option value="500-1000">₹500 - ₹1000</option>
+                    <option value="1000-3000">₹1000 - ₹3000</option>
+                    <option value="3000+">₹3000+</option>
+                </select>
+            </div>
+            
+            <!-- Live Search Results -->
+            <div id="searchResults" class="search-results" style="display: none;"></div>
+        </div>
+        
+        <!-- SEARCH RESULTS PAGE (Flipkart Style) -->
+        <div id="searchResultsPage" class="search-results-page" style="display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background-color: #f5f5f5; z-index: 1000; overflow-y: auto; padding: 20px;">
+            <div style="max-width: 1200px; margin: 0 auto;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                    <h2 style="color: #333; margin: 0;">Search Results</h2>
+                    <button onclick="closeSearchPage()" style="background-color: #ff6b6b; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; font-size: 16px; font-weight: bold;">✕ Close</button>
+                </div>
+                <div id="searchResultsContainer" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px;"></div>
+            </div>
+        </div>
+        
+        <div class="navbar-links">
+            <a href="#offers">Home</a>
+            <a href="#beer">Beer</a>
+            <a href="#vodka">Vodka</a>
+            <a href="#rum">Rum</a>
+            <a href="#whisky">Whisky</a>
+            <a href="#scotch">Scotch</a>
+            <a href="javascript:void(0)" onclick="toggleMorePage()">More</a>
+            <a href="#cart">Cart 🛒</a>
+            <a href="javascript:void(0)" onclick="openLoginModal()" class="auth-btn">Login</a>
+            <a href="javascript:void(0)" onclick="openSignupModal()" class="auth-btn signup-btn">Sign Up</a>
+        </div>
+    </nav>
+
+<!-- HERO -->
+<section class="hero">
+    
+     <h1 style="color: rgb(255, 255, 255);
+    text-size-adjust: 4px 4px 8px #ffffff;">
+    BLACK PEARL LIQUOR</h1>
+
+    <h2>Fast delivery • Premium Brands • Best Prices</h2>
+    
+</section>
+<section> 
+    <h2 style="color: rgb(156, 0, 130); text-align: center;">Welcome to Black Pearl Liquor Mart - Your One-Stop Online Shop for Premium Alcohol!</h2>
+    <p style="color: rgb(0, 0, 0); text-align: center;">Discover a wide selection of top-quality spirits, beers, and wines at unbeatable prices. Enjoy fast and reliable delivery right to your doorstep. Whether you're celebrating a special occasion or simply unwinding after a long day, Black Pearl Liquor Mart has you covered. Browse our extensive collection and elevate your drinking experience today!</p>
+</section>
+
+<!-- OFFERS & COUPONS SECTION -->
+<section id="offers" class="offers-section">
+    <h2 style="text-align: center; color: #0D9488;">🎉 SPECIAL OFFERS & COUPONS 🎉</h2>
+    
+    <div class="offers-container">
+        <!-- First Time Offer -->
+        <div class="offer-card offer-highlight">
+            <div class="offer-badge">NEW USER</div>
+            <h3>🎁 First Time Shopper Discount</h3>
+            <p class="offer-code">Use Code: <strong>FIRST50</strong></p>
+            <p class="offer-description">Get <span style="color: #0D9488; font-weight: bold;">₹500 OFF</span> on your first purchase</p>
+            <p class="offer-terms">Valid on minimum purchase of ₹1500</p>
+            <button class="copy-coupon" onclick="copyCoupon('FIRST50')">Copy Code</button>
+        </div>
+
+        <!-- Free Delivery Offer -->
+        <div class="offer-card offer-highlight">
+            <div class="offer-badge">FREE DELIVERY</div>
+            <h3>🚚 Free Delivery Offer</h3>
+            <p class="offer-code">Use Code: <strong>FREEDEL</strong></p>
+            <p class="offer-description"><span style="color: #0D9488; font-weight: bold;">Free Delivery</span> on orders above ₹2000</p>
+            <p class="offer-terms">Save up to ₹250 on delivery charges</p>
+            <button class="copy-coupon" onclick="copyCoupon('FREEDEL')">Copy Code</button>
+        </div>
+
+        <!-- Weekend Special -->
+        <div class="offer-card">
+            <div class="offer-badge">WEEKEND</div>
+            <h3>🌟 Weekend Special</h3>
+            <p class="offer-code">Use Code: <strong>WEEKEND20</strong></p>
+            <p class="offer-description">Get <span style="color: #0D9488; font-weight: bold;">20% OFF</span> on selected items</p>
+            <p class="offer-terms">Friday to Sunday offers</p>
+            <button class="copy-coupon" onclick="copyCoupon('WEEKEND20')">Copy Code</button>
+        </div>
+
+        <!-- Premium Members -->
+        <div class="offer-card">
+            <div class="offer-badge">VIP</div>
+            <h3>👑 Premium Member Exclusive</h3>
+            <p class="offer-code">Use Code: <strong>PREMIUM15</strong></p>
+            <p class="offer-description">Get <span style="color: #0D9488; font-weight: bold;">15% OFF</span> + Free Delivery</p>
+            <p class="offer-terms">On purchases above ₹1000</p>
+            <button class="copy-coupon" onclick="copyCoupon('PREMIUM15')">Copy Code</button>
+        </div>
+
+        <!-- Bulk Purchase -->
+        <div class="offer-card">
+            <div class="offer-badge">BULK</div>
+            <h3>📦 Bulk Purchase Discount</h3>
+            <p class="offer-code">Use Code: <strong>BULK100</strong></p>
+            <p class="offer-description">Get <span style="color: #0D9488; font-weight: bold;">₹1000 OFF</span> on bulk orders</p>
+            <p class="offer-terms">Minimum 10 items required</p>
+            <button class="copy-coupon" onclick="copyCoupon('BULK100')">Copy Code</button>
+        </div>
+
+        <!-- Referral Offer -->
+        <div class="offer-card">
+            <div class="offer-badge">REFERRAL</div>
+            <h3>🤝 Refer & Earn</h3>
+            <p class="offer-code">Use Code: <strong>REFER100</strong></p>
+            <p class="offer-description">Get <span style="color: #0D9488; font-weight: bold;">₹100 per referral</span> + bonuses</p>
+            <p class="offer-terms">Share with friends and save together</p>
+            <button class="copy-coupon" onclick="copyCoupon('REFER100')">Copy Code</button>
+        </div>
+    </div>
+
+    <!-- How to Use Coupons -->
+    <div class="coupon-info" style="margin-top: 30px; background: #fff3e0; padding: 20px; border-radius: 8px; text-align: center;">
+        <h3>📌 How to Use Coupons?</h3>
+        <ol style="text-align: left; display: inline-block;">
+            <li>Add products to your cart</li>
+            <li>Click "Proceed to Checkout"</li>
+            <li>Copy the coupon code using the buttons above</li>
+            <li>Paste the code during payment</li>
+            <li>Get instant discount on your order!</li>
+        </ol>
+    </div>
+</section>
+
+<!-- BEER SECTION -->
+<section id="beer" class="category">
+    <h2>🍻 Beers</h2>
+    <div class="products">
+        <div class="card" onclick="openProductDetail('Corona')" style="cursor: pointer;">
+            <img src="corona1.webp" alt="Corona">
+            <h3 style="color: rgb(255, 252, 252);">Corona</h3>
+            <select id="size-Corona" class="size-select" onchange="event.stopPropagation(); updateSizePrice('Corona'); event.stopPropagation();">
+                <option value="250ml">250ml - ₹140</option>
+                <option value="650ml">650ml - ₹280</option>
+            </select>
+            <p id="price-Corona" style="color: rgb(55, 184, 0); font-weight: bold;">₹140</p>
+            <button onclick="event.stopPropagation(); addToCartWithSize('Corona'); event.stopPropagation();" class="add-btn">Add to Cart</button>
+        </div>
+        <div class="card" onclick="openProductDetail('Stella Artois')" style="cursor: pointer;">
+            <img src="stella1.webp" alt="Stella Artois">
+            <h3 style="color: rgb(255, 252, 252);">Stella Artois</h3>
+            <select id="size-Stella-Artois" class="size-select" onchange="event.stopPropagation(); updateSizePrice('Stella Artois'); event.stopPropagation();">
+                <option value="250ml">250ml - ₹135</option>
+                <option value="650ml">650ml - ₹270</option>
+            </select>
+            <p id="price-Stella-Artois" style="color: rgb(55, 184, 0); font-weight: bold;">₹135</p>
+            <button onclick="event.stopPropagation(); addToCartWithSize('Stella Artois'); event.stopPropagation();" class="add-btn">Add to Cart</button>
+        </div>
+        <div class="card" onclick="openProductDetail('Foster\'s')" style="cursor: pointer;">
+            <img src="fosters1.webp" alt="Foster's">
+            <h3 style="color: rgb(255, 252, 252);">Foster's</h3>
+            <select id="size-Foster's" class="size-select" onchange="event.stopPropagation(); updateSizePrice('Foster\'s'); event.stopPropagation();">
+                <option value="250ml">250ml - ₹120</option>
+                <option value="650ml">650ml - ₹240</option>
+            </select>
+            <p id="price-Foster's" style="color: rgb(55, 184, 0); font-weight: bold;">₹120</p>
+            <button onclick="event.stopPropagation(); addToCartWithSize('Foster\'s'); event.stopPropagation();" class="add-btn">Add to Cart</button>
+        </div>
+        <div class="card" onclick="openProductDetail('Guinness')" style="cursor: pointer;">
+            <img src="guinnes" alt="Guinness">
+            <h3 style="color: rgb(255, 252, 252);">Guinness</h3>
+            <select id="size-Guinness" class="size-select" onchange="event.stopPropagation(); updateSizePrice('Guinness'); event.stopPropagation();">
+                <option value="250ml">250ml - ₹150</option>
+                <option value="650ml">650ml - ₹300</option>
+            </select>
+            <p id="price-Guinness" style="color: rgb(55, 184, 0); font-weight: bold;">₹150</p>
+            <button onclick="event.stopPropagation(); addToCartWithSize('Guinness'); event.stopPropagation();" class="add-btn">Add to Cart</button>
+        </div>
+        <div class="card" onclick="openProductDetail('Miller')" style="cursor: pointer;">
+            <img src="miller.jpg" alt="Miller">
+            <h3 style="color: rgb(255, 252, 252);">Miller</h3>
+            <select id="size-Miller" class="size-select" onchange="event.stopPropagation(); updateSizePrice('Miller'); event.stopPropagation();">
+                <option value="250ml">250ml - ₹125</option>
+                <option value="650ml">650ml - ₹250</option>
+            </select>
+            <p id="price-Miller" style="color: rgb(55, 184, 0); font-weight: bold;">₹125</p>
+            <button onclick="event.stopPropagation(); addToCartWithSize('Miller'); event.stopPropagation();" class="add-btn">Add to Cart</button>
+        </div>
+        <div class="card" onclick="openProductDetail('Coors')" style="cursor: pointer;">
+            <img src="coors.jpg" alt="Coors">
+            <h3 style="color: rgb(255, 252, 252);">Coors</h3>
+            <select id="size-Coors" class="size-select" onchange="event.stopPropagation(); updateSizePrice('Coors'); event.stopPropagation();">
+                <option value="250ml">250ml - ₹130</option>
+                <option value="650ml">650ml - ₹260</option>
+            </select>
+            <p id="price-Coors" style="color: rgb(55, 184, 0); font-weight: bold;">₹130</p>
+            <button onclick="event.stopPropagation(); addToCartWithSize('Coors'); event.stopPropagation();" class="add-btn">Add to Cart</button>
+        </div>
+        <div class="card" onclick="openProductDetail('Beck\'s')" style="cursor: pointer;">
+            <img src="becks.jpg" alt="Beck's">
+            <h3 style="color: rgb(255, 252, 252);">Beck's</h3>
+            <select id="size-Beck's" class="size-select" onchange="event.stopPropagation(); updateSizePrice('Beck\'s'); event.stopPropagation();">
+                <option value="250ml">250ml - ₹140</option>
+                <option value="650ml">650ml - ₹280</option>
+            </select>
+            <p id="price-Beck's" style="color: rgb(55, 184, 0); font-weight: bold;">₹140</p>
+            <button onclick="event.stopPropagation(); addToCartWithSize('Beck\'s'); event.stopPropagation();" class="add-btn">Add to Cart</button>
+        </div>
+        <div class="card" onclick="openProductDetail('Peroni')" style="cursor: pointer;">
+            <img src="peroni.jpg" alt="Peroni">
+            <h3 style="color: rgb(255, 252, 252);">Peroni</h3>
+            <select id="size-Peroni" class="size-select" onchange="event.stopPropagation(); updateSizePrice('Peroni'); event.stopPropagation();">
+                <option value="250ml">250ml - ₹145</option>
+                <option value="650ml">650ml - ₹290</option>
+            </select>
+            <p id="price-Peroni" style="color: rgb(55, 184, 0); font-weight: bold;">₹145</p>
+            <button onclick="event.stopPropagation(); addToCartWithSize('Peroni'); event.stopPropagation();" class="add-btn">Add to Cart</button>
+        </div>
+        <div class="card" onclick="openProductDetail('Hoegaarden')" style="cursor: pointer;">
+            <img src="hoegaarden.jpg" alt="Hoegaarden">
+            <h3 style="color: rgb(255, 252, 252);">Hoegaarden</h3>
+            <select id="size-Hoegaarden" class="size-select" onchange="event.stopPropagation(); updateSizePrice('Hoegaarden'); event.stopPropagation();">
+                <option value="250ml">250ml - ₹160</option>
+                <option value="650ml">650ml - ₹320</option>
+            </select>
+            <p id="price-Hoegaarden" style="color: rgb(55, 184, 0); font-weight: bold;">₹160</p>
+            <button onclick="event.stopPropagation(); addToCartWithSize('Hoegaarden'); event.stopPropagation();" class="add-btn">Add to Cart</button>
+        </div>
+        <div class="card" onclick="openProductDetail('Asahi')" style="cursor: pointer;">
+            <img src="asahi.jpg" alt="Asahi">
+            <h3 style="color: rgb(255, 252, 252);">Asahi</h3>
+            <select id="size-Asahi" class="size-select" onchange="event.stopPropagation(); updateSizePrice('Asahi'); event.stopPropagation();">
+                <option value="250ml">250ml - ₹135</option>
+                <option value="650ml">650ml - ₹270</option>
+            </select>
+            <p id="price-Asahi" style="color: rgb(55, 184, 0); font-weight: bold;">₹135</p>
+            <button onclick="event.stopPropagation(); addToCartWithSize('Asahi'); event.stopPropagation();" class="add-btn">Add to Cart</button>
+        </div>
+        <div class="card" onclick="openProductDetail('Kingfisher')" style="cursor: pointer;">
+            <img src="kingfisher1.jpg" alt="Kingfisher">
+            <h3 style="color: rgb(255, 252, 252);">Kingfisher</h3>
+            <select id="size-Kingfisher" class="size-select" onchange="event.stopPropagation(); updateSizePrice('Kingfisher'); event.stopPropagation();">
+                <option value="250ml">250ml - ₹90</option>
+                <option value="650ml">650ml - ₹180</option>
+            </select>
+            <p id="price-Kingfisher" style="color: rgb(55, 184, 0); font-weight: bold;">₹90</p>
+            <button onclick="event.stopPropagation(); addToCartWithSize('Kingfisher'); event.stopPropagation();" class="add-btn">Add to Cart</button>
+        </div>
+        <div class="card" onclick="openProductDetail('Budweiser')" style="cursor: pointer;"><img src="budweiser1.jpg" alt="Budweiser">
+            <h3 style="color: rgb(255, 252, 252);">Budweiser</h3>
+            <select id="size-Budweiser" class="size-select" onchange="event.stopPropagation(); updateSizePrice('Budweiser')">
+                <option value="250ml">250ml - ₹110</option>
+                <option value="650ml">650ml - ₹220</option>
+            </select>
+            <p id="price-Budweiser" style="color: rgb(55, 184, 0); font-weight: bold;">₹110</p>
+            <button onclick="event.stopPropagation(); addToCartWithSize('Budweiser')" class="add-btn">Add to Cart</button>
+        </div>
+        <div class="card" onclick="openProductDetail('Heineken')" style="cursor: pointer;"><img src="heineken.avif" alt="Heineken">
+            <h3 style="color: rgb(255, 252, 252);">Heineken</h3>
+            <select id="size-Heineken" class="size-select" onchange="event.stopPropagation(); updateSizePrice('Heineken')">
+                <option value="250ml">250ml - ₹130</option>
+                <option value="650ml">650ml - ₹260</option>
+            </select>
+            <p id="price-Heineken" style="color: rgb(55, 184, 0); font-weight: bold;">₹130</p>
+            <button onclick="event.stopPropagation(); addToCartWithSize('Heineken')" class="add-btn">Add to Cart</button>
+        </div>
+        <div class="card" onclick="openProductDetail('Bira 91')" style="cursor: pointer;"><img src="bira.jpeg" alt="Bira 91">
+            <h3 style="color: rgb(255, 252, 252);">Bira 91</h3>
+            <select id="size-Bira-91" class="size-select" onchange="event.stopPropagation(); updateSizePrice('Bira 91')">
+                <option value="250ml">250ml - ₹125</option>
+                <option value="650ml">650ml - ₹250</option>
+            </select>
+            <p id="price-Bira-91" style="color: rgb(55, 184, 0); font-weight: bold;">₹125</p>
+            <button onclick="event.stopPropagation(); addToCartWithSize('Bira 91')" class="add-btn">Add to Cart</button>
+        </div>
+        <div class="card" onclick="openProductDetail('Tuborg')" style="cursor: pointer;"><img src="tuborg.jpeg" alt="Tuborg">
+            <h3 style="color: rgb(255, 252, 252);">Tuborg</h3>
+            <select id="size-Tuborg" class="size-select" onchange="event.stopPropagation(); updateSizePrice('Tuborg')">
+                <option value="250ml">250ml - ₹90</option>
+                <option value="650ml">650ml - ₹180</option>
+            </select>
+            <p id="price-Tuborg" style="color: rgb(55, 184, 0); font-weight: bold;">₹90</p>
+            <button onclick="event.stopPropagation(); addToCartWithSize('Tuborg')" class="add-btn">Add to Cart</button>
+        </div>
+        <div class="card" onclick="openProductDetail('Carlsberg')" style="cursor: pointer;"><img src="carlsberg.jpeg" alt="Carlsberg">
+            <h3 style="color: rgb(255, 252, 252);">Carlsberg</h3>
+            <select id="size-Carlsberg" class="size-select" onchange="event.stopPropagation(); updateSizePrice('Carlsberg')">
+                <option value="250ml">250ml - ₹115</option>
+                <option value="650ml">650ml - ₹230</option>
+            </select>
+            <p id="price-Carlsberg" style="color: rgb(55, 184, 0); font-weight: bold;">₹115</p>
+            <button onclick="event.stopPropagation(); addToCartWithSize('Carlsberg')" class="add-btn">Add to Cart</button>
+        </div>
+    </div>
+</section>
+
+<!-- WHISKY SECTION -->
+<section id="whisky" class="category">
+    <h2>🥃 Whisky</h2>
+    <div class="products">
+        <div class="card" onclick="openProductDetail('Royal Stag')" style="cursor: pointer;"><img src="royalstag.jpeg" alt="Royal Stag">
+            <h3 style="color: rgb(255, 252, 252);">Royal Stag</h3>
+            <select id="size-Royal-Stag" class="size-select" onchange="event.stopPropagation(); updateSizePrice('Royal Stag')">
+                <option value="180ml">180ml - ₹750</option>
+                <option value="360ml">360ml - ₹1350</option>
+                <option value="720ml">720ml - ₹2500</option>
+            </select>
+            <p id="price-Royal-Stag" style="color: rgb(55, 184, 0); font-weight: bold;">₹750</p>
+            <button onclick="event.stopPropagation(); addToCartWithSize('Royal Stag')" class="add-btn">Add to Cart</button>
+        </div>
+        <div class="card" onclick="openProductDetail('Blenders Pride')" style="cursor: pointer;"><img src="blenders pride.jpeg" alt="Blenders Pride">
+            <h3 style="color: rgb(255, 252, 252);">Blenders Pride</h3>
+            <select id="size-Blenders-Pride" class="size-select" onchange="event.stopPropagation(); updateSizePrice('Blenders Pride')">
+                <option value="180ml">180ml - ₹1200</option>
+                <option value="360ml">360ml - ₹2150</option>
+                <option value="720ml">720ml - ₹4000</option>
+            </select>
+            <p id="price-Blenders-Pride" style="color: rgb(55, 184, 0); font-weight: bold;">₹1200</p>
+            <button onclick="event.stopPropagation(); addToCartWithSize('Blenders Pride')" class="add-btn">Add to Cart</button>
+        </div>
+        <div class="card" onclick="openProductDetail('Imperial Blue Whisky')" style="cursor: pointer;"><img src="imperial.jpeg" alt="Imperial Blue Whisky">
+            <h3 style="color: rgb(255, 252, 252);">Imperial Blue Whisky</h3>
+            <select id="size-Imperial-Blue-Whisky" class="size-select" onchange="event.stopPropagation(); updateSizePrice('Imperial Blue Whisky')">
+                <option value="180ml">180ml - ₹800</option>
+                <option value="360ml">360ml - ₹1450</option>
+                <option value="720ml">720ml - ₹2700</option>
+            </select>
+            <p id="price-Imperial-Blue-Whisky" style="color: rgb(55, 184, 0); font-weight: bold;">₹800</p>
+            <button onclick="event.stopPropagation(); addToCartWithSize('Imperial Blue Whisky')" class="add-btn">Add to Cart</button>
+        </div>
+        <div class="card" onclick="openProductDetail('Black Dog Reserve')" style="cursor: pointer;"><img src="black dog.jpeg" alt="Black Dog Reserve">
+            <h3 style="color: rgb(255, 252, 252);">Black Dog Reserve</h3>
+            <select id="size-Black-Dog-Reserve" class="size-select" onchange="event.stopPropagation(); updateSizePrice('Black Dog Reserve')">
+                <option value="180ml">180ml - ₹4000</option>
+                <option value="360ml">360ml - ₹7200</option>
+                <option value="720ml">720ml - ₹13500</option>
+            </select>
+            <p id="price-Black-Dog-Reserve" style="color: rgb(55, 184, 0); font-weight: bold;">₹4000</p>
+            <button onclick="event.stopPropagation(); addToCartWithSize('Black Dog Reserve')" class="add-btn">Add to Cart</button>
+        </div>
+        <div class="card" onclick="openProductDetail('Antiquity Blue Whisky')" style="cursor: pointer;"><img src="antiquity.jpg" alt="Antiquity Blue Whisky">
+            <h3 style="color: rgb(255, 252, 252);">Antiquity Blue Whisky</h3>
+            <select id="size-Antiquity-Blue-Whisky" class="size-select" onchange="event.stopPropagation(); updateSizePrice('Antiquity Blue Whisky')">
+                <option value="180ml">180ml - ₹2000</option>
+                <option value="360ml">360ml - ₹3600</option>
+                <option value="720ml">720ml - ₹6800</option>
+            </select>
+            <p id="price-Antiquity-Blue-Whisky" style="color: rgb(55, 184, 0); font-weight: bold;">₹2000</p>
+            <button onclick="event.stopPropagation(); addToCartWithSize('Antiquity Blue Whisky')" class="add-btn">Add to Cart</button>
+        </div>
+        <div class="card" onclick="openProductDetail('Paul John Brilliance Whisky')" style="cursor: pointer;"><img src="Paul John Brilliance.jpeg" alt="Paul John Brilliance Whisky">
+            <h3 style="color: rgb(255, 252, 252);">Paul John Brilliance Whisky</h3>
+            <select id="size-Paul-John-Brilliance-Whisky" class="size-select" onchange="event.stopPropagation(); updateSizePrice('Paul John Brilliance Whisky')">
+                <option value="180ml">180ml - ₹6230</option>
+                <option value="360ml">360ml - ₹11200</option>
+                <option value="720ml">720ml - ₹21000</option>
+            </select>
+            <p id="price-Paul-John-Brilliance-Whisky" style="color: rgb(55, 184, 0); font-weight: bold;">₹6230</p>
+            <button onclick="event.stopPropagation(); addToCartWithSize('Paul John Brilliance Whisky')" class="add-btn">Add to Cart</button>
+        </div>
+    </div>
+</section>
+
+<!-- SCOTCH SECTION -->
+<section id="scotch" class="category">
+    <h2>🥃 Scotch</h2>
+    <div class="products">
+        <div class="card" onclick="openProductDetail('Johnnie Walker Black')" style="cursor: pointer;"><img src="johnnie walkar black.jpeg" alt="Johnnie Walker Black">
+            <h3 style="color: rgb(255, 252, 252);">Johnnie Walker Black</h3>
+            <select id="size-Johnnie-Walker-Black" class="size-select" onchange="event.stopPropagation(); updateSizePrice('Johnnie Walker Black')">
+                <option value="180ml">180ml - ₹1067</option>
+                <option value="360ml">360ml - ₹3200</option>
+                <option value="720ml">720ml - ₹6400</option>
+            </select>
+            <p id="price-Johnnie-Walker-Black" style="color: rgb(55, 184, 0); font-weight: bold;">₹1067</p>
+            <button onclick="event.stopPropagation(); addToCartWithSize('Johnnie Walker Black')" class="add-btn">Add to Cart</button>
+        </div>
+        <div class="card" onclick="openProductDetail('Chivas Regal')" style="cursor: pointer;"><img src="chivas regal.jpeg" alt="Chivas Regal">
+            <h3 style="color: rgb(255, 252, 252);">Chivas Regal</h3>
+            <select id="size-Chivas-Regal" class="size-select" onchange="event.stopPropagation(); updateSizePrice('Chivas Regal')">
+                <option value="180ml">180ml - ₹1267</option>
+                <option value="360ml">360ml - ₹3800</option>
+                <option value="720ml">720ml - ₹7600</option>
+            </select>
+            <p id="price-Chivas-Regal" style="color: rgb(55, 184, 0); font-weight: bold;">₹1267</p>
+            <button onclick="event.stopPropagation(); addToCartWithSize('Chivas Regal')" class="add-btn">Add to Cart</button>
+        </div>
+        <div class="card" onclick="openProductDetail('The Glenwalk Scotch')" style="cursor: pointer;"><img src="The Glenwalk Scotch.jpeg" alt="The Glenwalk Scotch">
+            <h3 style="color: rgb(255, 252, 252);">The Glenwalk Scotch</h3>
+            <select id="size-The-Glenwalk-Scotch" class="size-select" onchange="event.stopPropagation(); updateSizePrice('The Glenwalk Scotch')">
+                <option value="180ml">180ml - ₹533</option>
+                <option value="360ml">360ml - ₹1600</option>
+                <option value="720ml">720ml - ₹3200</option>
+            </select>
+            <p id="price-The-Glenwalk-Scotch" style="color: rgb(55, 184, 0); font-weight: bold;">₹533</p>
+            <button onclick="event.stopPropagation(); addToCartWithSize('The Glenwalk Scotch')" class="add-btn">Add to Cart</button>
+        </div>
+        <div class="card" onclick="openProductDetail('Johnnie Walker Red Label')" style="cursor: pointer;"><img src="Johnnie Walker Red Label.jpeg" alt="Johnnie Walker Red Label">
+            <h3 style="color: rgb(255, 252, 252);">Johnnie Walker Red Label</h3>
+            <select id="size-Johnnie-Walker-Red-Label" class="size-select" onchange="event.stopPropagation(); updateSizePrice('Johnnie Walker Red Label')">
+                <option value="180ml">180ml - ₹943</option>
+                <option value="360ml">360ml - ₹2830</option>
+                <option value="720ml">720ml - ₹5660</option>
+            </select>
+            <p id="price-Johnnie-Walker-Red-Label" style="color: rgb(55, 184, 0); font-weight: bold;">₹943</p>
+            <button onclick="event.stopPropagation(); addToCartWithSize('Johnnie Walker Red Label')" class="add-btn">Add to Cart</button>
+        </div>
+        <div class="card" onclick="openProductDetail('Ballantine's')" style="cursor: pointer;"><img src="Ballantine’s.jpeg" alt="Ballantine's">
+            <h3 style="color: rgb(255, 252, 252);">Ballantine's</h3>
+            <select id="size-Ballantine's" class="size-select" onchange="event.stopPropagation(); updateSizePrice('Ballantine\'s')">
+                <option value="180ml">180ml - ₹1883</option>
+                <option value="360ml">360ml - ₹5650</option>
+                <option value="720ml">720ml - ₹11300</option>
+            </select>
+            <p id="price-Ballantine's" style="color: rgb(55, 184, 0); font-weight: bold;">₹1883</p>
+            <button onclick="event.stopPropagation(); addToCartWithSize('Ballantine\'s')" class="add-btn">Add to Cart</button>
+        </div>
+        <div class="card" onclick="openProductDetail('Teacher's Highland Cream')" style="cursor: pointer;"><img src="Teacher’s Highland Cream.jpeg" alt="Teacher's Highland Cream">
+            <h3 style="color: rgb(255, 252, 252);">Teacher's Highland Cream</h3>
+            <select id="size-Teacher's-Highland-Cream" class="size-select" onchange="event.stopPropagation(); updateSizePrice('Teacher\'s Highland Cream')">
+                <option value="180ml">180ml - ₹677</option>
+                <option value="360ml">360ml - ₹2030</option>
+                <option value="720ml">720ml - ₹4060</option>
+            </select>
+            <p id="price-Teacher's-Highland-Cream" style="color: rgb(55, 184, 0); font-weight: bold;">₹677</p>
+            <button onclick="event.stopPropagation(); addToCartWithSize('Teacher\'s Highland Cream')" class="add-btn">Add to Cart</button>
+        </div>
+    </div>
+</section>
+<!-- RUMSECTION -->
+ <section id="RUM" class="category">
+    <h2>🥃 Rum</h2>
+    <div class="products">
+        <div class="card" onclick="openProductDetail('Bacardi')" style="cursor: pointer;"><img src="bacardi.webp" alt="Bacardi">
+            <h3 style="color: rgb(255, 252, 252);">Bacardi</h3>
+            <select id="size-Bacardi" class="size-select" onchange="event.stopPropagation(); updateSizePrice('Bacardi')">
+                <option value="180ml">180ml - ₹1500</option>
+                <option value="360ml">360ml - ₹2700</option>
+                <option value="720ml">720ml - ₹5100</option>
+            </select>
+            <p id="price-Bacardi" style="color: rgb(55, 184, 0); font-weight: bold;">₹1500</p>
+            <button onclick="event.stopPropagation(); addToCartWithSize('Bacardi')" class="add-btn">Add to Cart</button>
+        </div>
+        <div class="card" onclick="openProductDetail('Captain Morgan')" style="cursor: pointer;"><img src="captain.webp" alt="Captain Morgan">
+            <h3 style="color: rgb(255, 252, 252);">Captain Morgan</h3>
+            <select id="size-Captain-Morgan" class="size-select" onchange="event.stopPropagation(); updateSizePrice('Captain Morgan')">
+                <option value="180ml">180ml - ₹1800</option>
+                <option value="360ml">360ml - ₹3250</option>
+                <option value="720ml">720ml - ₹6100</option>
+            </select>
+            <p id="price-Captain-Morgan" style="color: rgb(55, 184, 0); font-weight: bold;">₹1800</p>
+            <button onclick="event.stopPropagation(); addToCartWithSize('Captain Morgan')" class="add-btn">Add to Cart</button>
+        </div>
+        <div class="card" onclick="openProductDetail('Old Monk')" style="cursor: pointer;"><img src="old monk.webp" alt="Old Monk">
+            <h3 style="color: rgb(255, 252, 252);">Old Monk</h3>
+            <select id="size-Old-Monk" class="size-select" onchange="event.stopPropagation(); updateSizePrice('Old Monk')">
+                <option value="180ml">180ml - ₹900</option>
+                <option value="360ml">360ml - ₹1600</option>
+                <option value="720ml">720ml - ₹3000</option>
+            </select>
+            <p id="price-Old-Monk" style="color: rgb(55, 184, 0); font-weight: bold;">₹900</p>
+            <button onclick="event.stopPropagation(); addToCartWithSize('Old Monk')" class="add-btn">Add to Cart</button>
+        </div>
+        <div class="card" onclick="openProductDetail('Malibu')" style="cursor: pointer;"><img src="malibu.webp" alt="Malibu">
+            <h3 style="color: rgb(255, 252, 252);">Malibu</h3>
+            <select id="size-Malibu" class="size-select" onchange="event.stopPropagation(); updateSizePrice('Malibu')">
+                <option value="180ml">180ml - ₹1600</option>
+                <option value="360ml">360ml - ₹2900</option>
+                <option value="720ml">720ml - ₹5400</option>
+            </select>
+            <p id="price-Malibu" style="color: rgb(55, 184, 0); font-weight: bold;">₹1600</p>
+            <button onclick="event.stopPropagation(); addToCartWithSize('Malibu')" class="add-btn">Add to Cart</button>
+        </div>
+        <div class="card" onclick="openProductDetail('Ronrico')" style="cursor: pointer;"><img src="ronrico.webp" alt="Ronrico">
+            <h3 style="color: rgb(255, 252, 252);">Ronrico</h3>
+            <select id="size-Ronrico" class="size-select" onchange="event.stopPropagation(); updateSizePrice('Ronrico')">
+                <option value="180ml">180ml - ₹1400</option>
+                <option value="360ml">360ml - ₹2500</option>
+                <option value="720ml">720ml - ₹4700</option>
+            </select>
+            <p id="price-Ronrico" style="color: rgb(55, 184, 0); font-weight: bold;">₹1400</p>
+            <button onclick="event.stopPropagation(); addToCartWithSize('Ronrico')" class="add-btn">Add to Cart</button>
+        </div>
+        <div class="card" onclick="openProductDetail('Havana Club')" style="cursor: pointer;"><img src="Havana Club.webp" alt="Havana Club">
+            <h3 style="color: rgb(255, 252, 252);">Havana Club</h3>
+            <select id="size-Havana-Club" class="size-select" onchange="event.stopPropagation(); updateSizePrice('Havana Club')">
+                <option value="180ml">180ml - ₹2000</option>
+                <option value="360ml">360ml - ₹3600</option>
+                <option value="720ml">720ml - ₹6800</option>
+            </select>
+            <p id="price-Havana-Club" style="color: rgb(55, 184, 0); font-weight: bold;">₹2000</p>
+            <button onclick="event.stopPropagation(); addToCartWithSize('Havana Club')" class="add-btn">Add to Cart</button>
+        </div>
+    </div>
+</section>
+
+<!-- CART -->
+<section id="cart" class="cart">
+    <h2>🛒 Cart</h2>
+    <ul id="cartItems"></ul>
+    <h3>Subtotal: ₹<span id="subtotal">0</span></h3>
+    <div class="cart-actions" style="display: flex; gap: 10px; margin-top: 20px; justify-content: center;">
+        <button class="checkout-btn" onclick="proceedToCheckout()" style="background-color: #0D9488; color: white; padding: 12px 30px; border: none; border-radius: 5px; font-size: 16px; font-weight: bold; cursor: pointer; transition: background-color 0.3s;">✓ Proceed to Checkout</button>
+        <button class="continue-shopping-btn" onclick="continueShopping()" style="background-color: #666; color: white; padding: 12px 30px; border: none; border-radius: 5px; font-size: 16px; font-weight: bold; cursor: pointer; transition: background-color 0.3s;">← Continue Shopping</button>
+    </div>
+</section>
+
+<!-- BILLING -->
+<section id="billing" class="billing" style="display: none;">
+    <h2>📋 Billing Details</h2>
+    <div class="billing-container">
+        <div class="order-summary">
+            <h3>Order Summary</h3>
+            <ul id="billingItems"></ul>
+            <hr>
+            <p>Subtotal: ₹<span id="billingSubtotal">0</span></p>
+            
+            <div class="charges">
+                <h4>Additional Charges</h4>
+                <label>
+                    Delivery Charges: ₹<span id="deliveryCharges">0</span>
+                    <select id="deliveryOption" onchange="updateDeliveryCharges()">
+                        <option value="standard">Standard Delivery (₹50)</option>
+                        <option value="express">Express Delivery (₹150)</option>
+                        <option value="premium">Premium Delivery (₹250)</option>
+                    </select>
+                </label>
+            </div>
+            
+            <div class="tax">
+                <p>GST (5%): ₹<span id="gstAmount">0</span></p>
+            </div>
+            
+            <hr>
+            <h3 style="color: #0D9488;">Total Amount: ₹<span id="totalAmount">0</span></h3>
+        </div>
+        
+        <div class="donation-section">
+            <h3>🤝 Support & Donate</h3>
+            <p>Help us serve you better! Your contribution supports:</p>
+            <ul>
+                <li>Better delivery infrastructure</li>
+                <li>Quality products</li>
+                <li>Customer support</li>
+            </ul>
+            
+            <label class="donation-options">
+                <input type="radio" name="donation" value="0" checked onchange="updateDonation()"> No Donation
+            </label>
+            <label class="donation-options">
+                <input type="radio" name="donation" value="50" onchange="updateDonation()"> Donate ₹50
+            </label>
+            <label class="donation-options">
+                <input type="radio" name="donation" value="100" onchange="updateDonation()"> Donate ₹100
+            </label>
+            <label class="donation-options">
+                <input type="radio" name="donation" value="200" onchange="updateDonation()"> Donate ₹200
+            </label>
+            <label class="donation-options">
+                <input type="radio" name="donation" value="custom" onchange="updateDonation()"> Custom Amount: ₹<input type="number" id="customDonation" placeholder="Enter amount" min="0" style="width: 80px;" onchange="updateDonation()">
+            </label>
+            
+            <p style="margin-top: 15px; color: #666;"><em>Donation is optional and will be added to your final amount.</em></p>
+            <p id="donationDisplay" style="font-weight: bold; color: #0D9488;">Donation: ₹0</p>
+            <p id="finalTotal" style="font-size: 18px; font-weight: bold; color: #0D9488;">Final Amount: ₹<span id="finalTotalAmount">0</span></p>
+        </div>
+    </div>
+    
+    <div class="billing-footer">
+        <button class="back-btn" onclick="backToCart()">← Back to Cart</button>
+        <button class="pay-btn" onclick="proceedToPayment()">Proceed to Payment →</button>
+    </div>
+</section>
+
+<!-- PRODUCT IMAGE LIGHTBOX -->
+<div id="imageLightbox" class="image-lightbox" style="display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background-color: rgba(0,0,0,0.9); z-index: 2000; cursor: pointer; justify-content: center; align-items: center;">
+    <button onclick="closeLightbox()" style="position: absolute; top: 20px; right: 30px; background-color: #ff6b6b; color: white; border: none; padding: 10px 15px; border-radius: 5px; cursor: pointer; font-size: 24px; font-weight: bold; z-index: 2001;">✕</button>
+    <img id="lightboxImage" src="" alt="Product Image" style="max-width: 90%; max-height: 90%; object-fit: contain; cursor: auto;" onclick="event.stopPropagation();">
+</div>
+
+<!-- PRODUCT DETAIL PAGE -->
+<div id="productDetailPage" class="product-detail-page" style="display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background-color: rgba(0,0,0,0.5); z-index: 999; overflow-y: auto; padding: 20px;">
+    <div style="max-width: 900px; margin: 40px auto; background: white; border-radius: 10px; padding: 30px; box-shadow: 0 4px 20px rgba(0,0,0,0.3);">
+        <button onclick="closeProductDetail()" style="float: right; background-color: #ff6b6b; color: white; border: none; padding: 8px 16px; border-radius: 5px; cursor: pointer; font-size: 16px; font-weight: bold;">✕ Close</button>
+        
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-top: 20px;">
+            <!-- Product Image -->
+            <div style="text-align: center;">
+                <img id="productDetailImage" src="" alt="Product" onclick="openLightbox(this.src)" style="max-width: 100%; height: auto; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); cursor: pointer; transition: transform 0.2s, box-shadow 0.2s;" onmouseover="this.style.transform='scale(1.05)'; this.style.boxShadow='0 4px 20px rgba(0,0,0,0.2)'" onmouseout="this.style.transform='scale(1)'; this.style.boxShadow='0 2px 10px rgba(0,0,0,0.1)'">
+                <p style="color: #888; font-size: 12px; margin-top: 10px;">Click image to enlarge</p>
+            </div>
+            
+            <!-- Product Details -->
+            <div>
+                <h1 id="productDetailName" style="color: #333; margin: 0 0 10px 0; font-size: 28px;"></h1>
+                <p id="productDetailCategory" style="color: #888; margin: 0 0 15px 0; font-size: 14px; text-transform: uppercase; font-weight: bold;"></p>
+                
+                <div style="background-color: #f9f9f9; padding: 15px; border-radius: 8px; margin: 20px 0; border-left: 4px solid #0D9488;">
+                    <p id="productDetailDescription" style="color: #555; margin: 0; font-size: 14px; line-height: 1.6;"></p>
+                </div>
+                
+                <div style="background-color: #f5f5f5; padding: 15px; border-radius: 8px; margin: 20px 0;">
+                    <h3 style="color: #333; margin: 0 0 15px 0;">Select Size</h3>
+                    <select id="productDetailSize" class="size-select" onchange="updateProductDetailPrice()" style="width: 100%; padding: 10px; border: 2px solid #0D9488; border-radius: 5px; font-size: 16px; cursor: pointer;">
+                        <option value="">Choose a size...</option>
+                    </select>
+                </div>
+                
+                <div style="background-color: #fff3cd; padding: 15px; border-radius: 8px; margin: 20px 0;">
+                    <p style="color: #333; margin: 0; font-size: 14px;"><strong>Price:</strong></p>
+                    <p id="productDetailPrice" style="color: rgb(55, 184, 0); font-weight: bold; font-size: 24px; margin: 5px 0 0 0;">₹0</p>
+                </div>
+                
+                <div style="margin-top: 30px; display: flex; gap: 15px;">
+                    <button onclick="addToCartFromDetail()" style="flex: 1; background-color: #0D9488; color: white; border: none; padding: 15px; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer; transition: background-color 0.3s;" onmouseover="this.style.backgroundColor='#0a7a75'" onmouseout="this.style.backgroundColor='#0D9488'">🛒 Add to Cart</button>
+                    <button onclick="buyNowFromDetail()" style="flex: 1; background-color: #ff6b6b; color: white; border: none; padding: 15px; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer; transition: background-color 0.3s;" onmouseover="this.style.backgroundColor='#ff5252'" onmouseout="this.style.backgroundColor='#ff6b6b'">💳 Checkout</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- LOGIN MODAL -->
+<div id="loginModal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeLoginModal()">&times;</span>
+        <h2>🔐 Login</h2>
+        <form id="loginForm" onsubmit="handleLogin(event)">
+            <div class="form-group">
+                <label for="loginEmail">Email Address</label>
+                <input type="email" id="loginEmail" name="email" required placeholder="Enter your email">
+            </div>
+            <div class="form-group">
+                <label for="loginPassword">Password</label>
+                <input type="password" id="loginPassword" name="password" required placeholder="Enter your password">
+            </div>
+            <div class="form-group">
+                <input type="checkbox" id="rememberMe" name="rememberMe">
+                <label for="rememberMe" style="display: inline;">Remember me</label>
+            </div>
+            <button type="submit" class="submit-btn">Login</button>
+            <p class="toggle-auth">Don't have an account? <a href="javascript:void(0)" onclick="toggleModals()">Sign up here</a></p>
+            <p class="forgot-password"><a href="javascript:void(0)" onclick="alert('Password reset feature coming soon!')">Forgot Password?</a></p>
+        </form>
+    </div>
+</div>
+
+<!-- SIGNUP MODAL -->
+<div id="signupModal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeSignupModal()">&times;</span>
+        <h2>📝 Sign Up</h2>
+        <form id="signupForm" onsubmit="handleSignup(event)">
+            <div class="form-group">
+                <label for="signupName">Full Name</label>
+                <input type="text" id="signupName" name="name" required placeholder="Enter your full name">
+            </div>
+            <div class="form-group">
+                <label for="signupEmail">Email Address</label>
+                <input type="email" id="signupEmail" name="email" required placeholder="Enter your email">
+            </div>
+            <div class="form-group">
+                <label for="signupPhone">Phone Number</label>
+                <input type="tel" id="signupPhone" name="phone" required placeholder="Enter your phone number">
+            </div>
+            <div class="form-group">
+                <label for="signupPassword">Password</label>
+                <input type="password" id="signupPassword" name="password" required placeholder="Create a password (min 6 characters)">
+            </div>
+            <div class="form-group">
+                <label for="signupConfirmPassword">Confirm Password</label>
+                <input type="password" id="signupConfirmPassword" name="confirmPassword" required placeholder="Confirm your password">
+            </div>
+            <div class="form-group">
+                <input type="checkbox" id="agreeTerms" name="agreeTerms" required>
+                <label for="agreeTerms" style="display: inline;">I agree to the Terms & Conditions</label>
+            </div>
+            <button type="submit" class="submit-btn">Create Account</button>
+            <p class="toggle-auth">Already have an account? <a href="javascript:void(0)" onclick="toggleModals()">Login here</a></p>
+        </form>
+    </div>
+</div>
+
+<!-- PAYMENT -->
+<section id="payment" class="payment">
+    <h2>💳 Payment Methods</h2>
+    <p>✔ UPI</p>
+    <p>✔ Credit / Debit Card</p>
+    <p>✔ Net Banking</p>
+    <p>✔ Cash on Delivery</p>
+    <button class="pay-btn">Proceed to Pay</button>
+</section>
+
+<!-- MORE PAGE (HIDDEN BY DEFAULT) -->
+<section id="more-page" class="more-page">
+    <div class="more-container">
+        <div class="more-header">
+            <h1>More Features</h1>
+            <button class="close-more-btn" onclick="toggleMorePage()">✕</button>
+        </div>
+        
+        <div class="more-content">
+            <div class="more-card">
+                <h3>📦 Order Tracking</h3>
+                <p>Real-time tracking of your orders. Know exactly when your package arrives.</p>
+            </div>
+            
+            <div class="more-card">
+                <h3>⭐ Loyalty Program</h3>
+                <p>Earn points on every purchase and redeem them for amazing rewards and discounts.</p>
+            </div>
+            
+            <div class="more-card">
+                <h3>🎁 Referral Rewards</h3>
+                <p>Invite your friends and earn referral bonuses for every successful purchase they make.</p>
+            </div>
+            
+            <div class="more-card">
+                <h3>📱 Mobile App</h3>
+                <p>Download our mobile app for exclusive deals and easier shopping on the go.</p>
+            </div>
+            
+            <div class="more-card">
+                <h3>🚚 Free Shipping</h3>
+                <p>Get free delivery on orders above ₹500. Fast and reliable delivery service.</p>
+            </div>
+            
+            <div class="more-card">
+                <h3>💬 24/7 Support</h3>
+                <p>Our customer support team is always ready to help you with any questions or issues.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ABOUT US SECTION -->
+<section class="about-us">
+    <div class="about-container">
+        <h2>🏢 About Black Pearl Pvt. Ltd.</h2>
+        
+        <div class="about-content">
+            <div class="about-card">
+                <h3>📌 Our Company</h3>
+                <p><strong>Black Pearl Pvt. Ltd.</strong> is a leading online liquor retail platform dedicated to bringing premium alcohol products directly to your doorstep. With years of experience in the beverage industry, we've built a reputation for quality, reliability, and exceptional customer service.</p>
+            </div>
+            
+            <div class="about-card">
+                <h3>🎯 Our Mission</h3>
+                <p>To make premium alcohol shopping accessible, convenient, and enjoyable for everyone. We believe in providing authentic products at competitive prices with fast and reliable delivery services.</p>
+            </div>
+            
+            <div class="about-card">
+                <h3>👑 Our Vision</h3>
+                <p>To become the most trusted online alcohol retailer, known for our extensive collection, competitive pricing, excellent customer service, and commitment to responsible consumption.</p>
+            </div>
+            
+            <div class="about-card">
+                <h3>💎 Why Choose Us?</h3>
+                <ul style="color: #000; font-weight: bold; text-align: left;">
+                    <li>✅ 100% Authentic Products</li>
+                    <li>✅ Wide Selection of Brands</li>
+                    <li>✅ Fast & Reliable Delivery</li>
+                    <li>✅ Competitive Prices</li>
+                    <li>✅ 24/7 Customer Support</li>
+                    <li>✅ Secure Payment Options</li>
+                </ul>
+            </div>
+            
+            <div class="about-card">
+                <h3>📞 Contact Us</h3>
+                <p><strong>Email:</strong> blackpearl26@gmail.com</p>
+                <p><strong>Phone:</strong> +91-1800-BLACK-PEARL (1800-225-2732)</p>
+                <p><strong>Address:</strong> Black Pearl Pvt. Ltd., Premium Liquor House, City Center, India</p>
+                <p><strong>Hours:</strong> Monday - Sunday, 10 AM - 10 PM</p>
+            </div>
+            
+            <div class="about-card">
+                <h3>🌍 Our Values</h3>
+                <ul style="color: #000; font-weight: bold; text-align: left;">
+                    <li>🤝 <strong>Integrity:</strong> Honest dealings with all customers</li>
+                    <li>⭐ <strong>Quality:</strong> Only premium products</li>
+                    <li>🚀 <strong>Innovation:</strong> Latest technology for better service</li>
+                    <li>♻️ <strong>Responsibility:</strong> Promotes responsible consumption</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+

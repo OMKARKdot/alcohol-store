@@ -1,0 +1,127 @@
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #ffffff;
+}
+
+/* NAVBAR */
+.navbar {
+    background: #fc4c00;
+    color: #000000;
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.navbar a {
+    color: #ffffff;
+    margin-left: 20px;
+    text-decoration: none;
+}
+/* SEARCH BAR */
+
+.search-container {
+  display: flex;
+  align-items: center;
+  background: #fff;
+  border-radius: 25px;
+  padding: 5px 10px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+.search-input {
+  border: none;
+  outline: none;
+  padding: 10px;
+  border-radius: 25px;
+  flex: 1;
+  font-size: 16px;
+}
+
+.search-btn {
+  background: #007BFF;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 25px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.search-btn:hover {
+  background: #0056b3;
+}
+
+
+/* HERO */
+.hero {
+   color: rgb(0, 0, 0);
+    text-align: center;
+    color: rgb(255, 0, 0);
+    
+    padding: 50px 20px;
+}
+
+
+
+/* CATEGORY */
+.category {
+      background-image: url('walpaper.jpg.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+
+}
+
+
+
+/* PRODUCT CARD */
+.card
+ {  display: inline-block; 
+      
+      margin-bottom: 20px;
+     margin-right: 20px;
+      border: 1px solid #ffffff; 
+      padding: 10px; width: 150px; 
+     }
+      .card img { width: 100%; /* makes image fit card width */
+         height: 200px; /* fixed height */
+          object-fit: cover; /* crops image to fill space */
+           border-radius: 0px; }
+
+.card button {
+    background: #ff5722;
+    color: white;
+    border: none;
+    padding: 10px;
+    width: 100%;
+    cursor: pointer;
+}
+
+/* CART */
+.cart {
+    background: white;
+    padding: 30px;
+    margin: 20px;
+    border-radius: 10px;
+}
+
+/* PAYMENT */
+.payment {
+    background: #fff;
+    padding: 30px;
+    margin: 20px;
+    border-radius: 10px;
+}
+
+.pay-btn {
+    background: green;
+    color: white;
+    padding: 12px;
+    border: none;
+    width: 200px;
+    cursor: pointer;
+}

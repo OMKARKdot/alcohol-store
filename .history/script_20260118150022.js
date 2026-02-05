@@ -1,0 +1,667 @@
+let cart = [];
+let subtotal = 0;
+let deliveryCharge = 50; // Default standard delivery
+let gstRate = 0.05; // 5% GST
+let donationAmount = 0;
+
+// User database (stored in localStorage)
+let users = JSON.parse(localStorage.getItem('users')) || [];
+let currentUser = JSON.parse(localStorage.getItem('currentUser')) || null;
+
+// Update navbar with user status
+function updateNavbar() {
+    const authButtons = document.querySelectorAll('.auth-btn');
+    if (currentUser) {
+        authButtons.forEach(btn => btn.style.display = 'none');
+        const userGreeting = document.createElement('span');
+        userGreeting.className = 'user-greeting';
+        userGreeting.innerHTML = `👤 Welcome, ${currentUser.name}! <a href="javascript:void(0)" onclick="logout()" style="color: white; margin-left: 10px; cursor: pointer; font-weight: bold;">Logout</a>`;
+        document.querySelector('.navbar-links').appendChild(userGreeting);
+    }
+}
+
+// LOGIN MODAL FUNCTIONS
+function openLoginModal() {
+    document.getElementById('loginModal').classList.add('active');
+    document.getElementById('signupModal').classList.remove('active');
+}
+
+function closeLoginModal() {
+    document.getElementById('loginModal').classList.remove('active');
+}
+
+function openSignupModal() {
+    document.getElementById('signupModal').classList.add('active');
+    document.getElementById('loginModal').classList.remove('active');
+}
+
+function closeSignupModal() {
+    document.getElementById('signupModal').classList.remove('active');
+}
+
+function toggleModals() {
+    const loginModal = document.getElementById('loginModal');
+    const signupModal = document.getElementById('signupModal');
+    
+    if (loginModal.classList.contains('active')) {
+        closeLoginModal();
+        openSignupModal();
+    } else {
+        closeSignupModal();
+        openLoginModal();
+    }
+}
+
+// Close modal when clicking outside of it
+window.onclick = function(event) {
+    const loginModal = document.getElementById('loginModal');
+    const signupModal = document.getElementById('signupModal');
+    
+    if (event.target === loginModal) {
+        closeLoginModal();
+    }
+    if (event.target === signupModal) {
+        closeSignupModal();
+    }
+}
+
+// HANDLE LOGIN
+function handleLogin(event) {
+    event.preventDefault();
+    
+    const email = document.getElementById('loginEmail').value;
+    const password = document.getElementById('loginPassword').value;
+    const rememberMe = document.getElementById('rememberMe').checked;
+    
+    // Find user in database
+    const user = users.find(u => u.email === email && u.password === password);
+    
+    if (user) {
+        currentUser = user;
+        localStorage.setItem('currentUser', JSON.stringify(currentUser));
+        
+        if (rememberMe) {
+            localStorage.setItem('rememberMe', 'true');
+        }
+        
+        alert(`✅ Welcome back, ${user.name}!`);
+        closeLoginModal();
+        document.getElementById('loginForm').reset();
+        updateNavbar();
+        location.reload(); // Refresh to update navbar
+    } else {
+        alert('❌ Invalid email or password. Please try again!');
+    }
+}
+
+// HANDLE SIGNUP
+function handleSignup(event) {
+    event.preventDefault();
+    
+    const name = document.getElementById('signupName').value;
+    const email = document.getElementById('signupEmail').value;
+    const phone = document.getElementById('signupPhone').value;
+    const password = document.getElementById('signupPassword').value;
+    const confirmPassword = document.getElementById('signupConfirmPassword').value;
+    const agreeTerms = document.getElementById('agreeTerms').checked;
+    
+    // Validation
+    if (password.length < 6) {
+        alert('❌ Password must be at least 6 characters long!');
+        return;
+    }
+    
+    if (password !== confirmPassword) {
+        alert('❌ Passwords do not match!');
+        return;
+    }
+    
+    if (!agreeTerms) {
+        alert('❌ Please agree to the Terms & Conditions!');
+        return;
+    }
+    
+    // Check if email already exists
+    if (users.find(u => u.email === email)) {
+        alert('❌ Email already registered! Please login instead.');
+        return;
+    }
+    
+    // Check phone number format
+    if (!/^\d{10}$/.test(phone)) {
+        alert('❌ Please enter a valid 10-digit phone number!');
+        return;
+    }
+    
+    // Create new user
+    const newUser = {
+        id: Date.now(),
+        name: name,
+        email: email,
+        phone: phone,
+        password: password,
+        createdAt: new Date().toLocaleDateString()
+    };
+    
+    users.push(newUser);
+    localStorage.setItem('users', JSON.stringify(users));
+    
+    alert(`✅ Account created successfully, ${name}! You can now login.`);
+    document.getElementById('signupForm').reset();
+    toggleModals(); // Switch to login modal
+}
+
+// LOGOUT
+function logout() {
+    currentUser = null;
+    localStorage.removeItem('currentUser');
+    localStorage.removeItem('rememberMe');
+    alert('Logged out successfully!');
+    location.reload();
+}
+
+// Check if user should be auto-logged in
+function checkAutoLogin() {
+    const rememberMe = localStorage.getItem('rememberMe');
+    if (rememberMe && currentUser) {
+        updateNavbar();
+    }
+}
+
+// All products database with size variants
+const allProducts = [
+    // Beer
+    { name: "Kingfisher", category: "beer", img: "kingfisher1.jpg", sizes: { "250ml": 90, "650ml": 180 } },
+    { name: "Budweiser", category: "beer", img: "budweiser1.jpg", sizes: { "250ml": 110, "650ml": 220 } },
+    { name: "Heineken", category: "beer", img: "heineken.avif", sizes: { "250ml": 130, "650ml": 260 } },
+    { name: "Bira 91", category: "beer", img: "bira.jpeg", sizes: { "250ml": 125, "650ml": 250 } },
+    { name: "Tuborg", category: "beer", img: "tuborg.jpeg", sizes: { "250ml": 90, "650ml": 180 } },
+    { name: "Carlsberg", category: "beer", img: "carlsberg.jpeg", sizes: { "250ml": 115, "650ml": 230 } },
+    
+    // Whisky
+    { name: "Royal Stag", category: "whisky", img: "royalstag.jpeg", sizes: { "180ml": 250, "360ml": 750, "720ml": 1500 } },
+    { name: "Blenders Pride", category: "whisky", img: "blenders pride.jpeg", sizes: { "180ml": 400, "360ml": 1200, "720ml": 2400 } },
+    { name: "Imperial Blue Whisky", category: "whisky", img: "imperial.jpeg", sizes: { "180ml": 267, "360ml": 800, "720ml": 1600 } },
+    { name: "Black Dog Reserve", category: "whisky", img: "black dog.jpeg", sizes: { "180ml": 1333, "360ml": 4000, "720ml": 8000 } },
+    { name: "Antiquity Blue Whisky", category: "whisky", img: "antiquity.jpg", sizes: { "180ml": 667, "360ml": 2000, "720ml": 4000 } },
+    { name: "Paul John Brilliance Whisky", category: "whisky", img: "Paul John Brilliance.jpeg", sizes: { "180ml": 2077, "360ml": 6230, "720ml": 12460 } },
+    
+    // Scotch
+    { name: "Johnnie Walker Black", category: "scotch", img: "johnnie walkar black.jpeg", sizes: { "180ml": 1067, "360ml": 3200, "720ml": 6400 } },
+    { name: "Chivas Regal", category: "scotch", img: "chivas regal.jpeg", sizes: { "180ml": 1267, "360ml": 3800, "720ml": 7600 } },
+    { name: "The Glenwalk Scotch", category: "scotch", img: "the glenwalk scotch.jpeg", sizes: { "180ml": 533, "360ml": 1600, "720ml": 3200 } },
+    { name: "Johnnie Walker Red Label", category: "scotch", img: "johnnie walker red label.jpeg", sizes: { "180ml": 943, "360ml": 2830, "720ml": 5660 } },
+    { name: "Ballantine's", category: "scotch", img: "Ballantine's.jpeg", sizes: { "180ml": 1883, "360ml": 5650, "720ml": 11300 } },
+    { name: "Teacher's Highland Cream", category: "scotch", img: "Teacher's Highland Cream.jpeg", sizes: { "180ml": 677, "360ml": 2030, "720ml": 4060 } },
+    
+    // Rum
+    { name: "Bacardi", category: "rum", img: "bacardi.webp", sizes: { "180ml": 500, "360ml": 1500, "720ml": 3000 } },
+    { name: "Captain Morgan", category: "rum", img: "captain.webp", sizes: { "180ml": 600, "360ml": 1800, "720ml": 3600 } },
+    { name: "Old Monk", category: "rum", img: "old monk.webp", sizes: { "180ml": 300, "360ml": 900, "720ml": 1800 } },
+    { name: "Malibu", category: "rum", img: "malibu.webp", sizes: { "180ml": 533, "360ml": 1600, "720ml": 3200 } },
+    { name: "Ronrico", category: "rum", img: "ronrico.webp", sizes: { "180ml": 467, "360ml": 1400, "720ml": 2800 } },
+    { name: "Havana Club", category: "rum", img: "Havana Club.webp", sizes: { "180ml": 667, "360ml": 2000, "720ml": 4000 } }
+];
+
+// Live search functionality
+function liveSearch(searchTerm) {
+    const searchInput = searchTerm.trim().toLowerCase();
+    const resultsContainer = document.getElementById("searchResults");
+    
+    if (searchInput.length === 0) {
+        resultsContainer.style.display = "none";
+        return;
+    }
+    
+    const filtered = allProducts.filter(product => 
+        product.name.toLowerCase().includes(searchInput) ||
+        product.category.toLowerCase().includes(searchInput)
+    );
+    
+    if (filtered.length === 0) {
+        resultsContainer.innerHTML = '<div class="search-result-item">No products found</div>';
+        resultsContainer.style.display = "block";
+        return;
+    }
+    
+    resultsContainer.innerHTML = filtered.map(product => `
+        <div class="search-result-item" onclick="openSearchResultsPage('${product.name}');">
+            <div>
+                <div class="result-name">${product.name}</div>
+                <div class="result-category">${product.category.toUpperCase()}</div>
+            </div>
+            <div class="result-price">₹${product.price}</div>
+        </div>
+    `).join('');
+    
+    resultsContainer.style.display = "block";
+}
+
+// Clear search
+function clearSearch() {
+    document.getElementById("searchInput").value = "";
+    document.getElementById("searchResults").style.display = "none";
+    document.getElementById("categoryFilter").value = "";
+    document.getElementById("priceFilter").value = "";
+}
+
+// Open search results page (Flipkart style)
+function openSearchResultsPage(searchTerm) {
+    const searchInput = searchTerm.trim().toLowerCase();
+    
+    const filtered = allProducts.filter(product => 
+        product.name.toLowerCase().includes(searchInput) ||
+        product.category.toLowerCase().includes(searchInput)
+    );
+    
+    const resultsContainer = document.getElementById("searchResultsContainer");
+    resultsContainer.innerHTML = "";
+    
+    if (filtered.length === 0) {
+        resultsContainer.innerHTML = '<div style="grid-column: 1/-1; text-align: center; padding: 40px; font-size: 18px; color: #666;">No products found</div>';
+    } else {
+        resultsContainer.innerHTML = filtered.map(product => `
+            <div class="search-product-card" style="background: white; border-radius: 8px; padding: 15px; box-shadow: 0 1px 4px rgba(0,0,0,0.1); transition: transform 0.3s; cursor: pointer;" onmouseover="this.style.transform='translateY(-5px)'" onmouseout="this.style.transform='translateY(0)'">
+                <img src="${product.img}" alt="${product.name}" style="width: 100%; height: 200px; object-fit: cover; border-radius: 5px; margin-bottom: 10px;">
+                <h4 style="color: #333; margin: 8px 0; font-size: 14px; font-weight: bold;">${product.name}</h4>
+                <p style="color: #888; font-size: 12px; margin: 5px 0;">${product.category.toUpperCase()}</p>
+                <p style="color: rgb(55, 184, 0); font-size: 14px; font-weight: bold; margin: 8px 0;">Price: ₹${product.sizes ? Object.values(product.sizes)[0] : product.price}</p>
+                <button onclick="addToCartFromSearch('${product.name}')" style="width: 100%; background-color: #0D9488; color: white; border: none; padding: 10px; border-radius: 5px; cursor: pointer; font-weight: bold; font-size: 14px; transition: background-color 0.3s;" onmouseover="this.style.backgroundColor='#0a7a75'" onmouseout="this.style.backgroundColor='#0D9488'">Add to Cart</button>
+            </div>
+        `).join('');
+    }
+    
+    // Hide search dropdown and show results page
+    document.getElementById("searchResults").style.display = "none";
+    document.getElementById("searchResultsPage").style.display = "block";
+    document.body.style.overflow = "hidden";
+}
+
+// Close search results page
+function closeSearchPage() {
+    document.getElementById("searchResultsPage").style.display = "none";
+    document.getElementById("searchInput").value = "";
+    document.getElementById("searchResults").style.display = "none";
+    document.body.style.overflow = "auto";
+}
+
+// Add to cart from search page
+function addToCartFromSearch(productName) {
+    const product = allProducts.find(p => p.name === productName);
+    
+    if (!product) {
+        alert('Product not found!');
+        return;
+    }
+    
+    // If product has sizes, show size selection
+    if (product.sizes) {
+        // Find the size selector and trigger it
+        const sizeSelectId = `size-${productName.replace(/\s+/g, '-')}`;
+        const sizeSelect = document.getElementById(sizeSelectId);
+        
+        if (sizeSelect) {
+            alert(`Please select a size for ${productName}`);
+            closeSearchPage();
+            // Scroll to product
+            document.getElementById("cart").scrollIntoView({ behavior: 'smooth' });
+        } else {
+            // Direct add to cart if size selector not found
+            const defaultSize = Object.keys(product.sizes)[0];
+            const price = product.sizes[defaultSize];
+            
+            cart.push({ 
+                item: productName, 
+                price: price, 
+                image: product.img,
+                size: defaultSize
+            });
+            subtotal += price;
+            updateCart();
+            alert(`✅ ${productName} (${defaultSize}) added to cart!`);
+            closeSearchPage();
+        }
+    } else {
+        // Old format products without sizes
+        const price = product.price || 0;
+        cart.push({ item: productName, price: price, image: product.img });
+        subtotal += price;
+        updateCart();
+        alert(`✅ ${productName} added to cart!`);
+        closeSearchPage();
+    }
+}
+
+// Main search function
+function searchProducts() {
+    const searchTerm = document.getElementById("searchInput").value.toLowerCase();
+    const categoryFilter = document.getElementById("categoryFilter").value;
+    const priceFilter = document.getElementById("priceFilter").value;
+    
+    let results = allProducts;
+    
+    // Filter by search term
+    if (searchTerm) {
+        results = results.filter(product =>
+            product.name.toLowerCase().includes(searchTerm)
+        );
+    }
+    
+    // Filter by category
+    if (categoryFilter) {
+        results = results.filter(product => product.category === categoryFilter);
+    }
+    
+    // Filter by price
+    if (priceFilter) {
+        results = results.filter(product => {
+            if (priceFilter === "0-500") return product.price >= 0 && product.price <= 500;
+            if (priceFilter === "500-1000") return product.price > 500 && product.price <= 1000;
+            if (priceFilter === "1000-3000") return product.price > 1000 && product.price <= 3000;
+            if (priceFilter === "3000+") return product.price > 3000;
+            return true;
+        });
+    }
+    
+    // Show results
+    if (results.length === 0) {
+        alert("No products found matching your criteria!");
+        return;
+    }
+    
+    // Scroll to first matching section
+    if (categoryFilter) {
+        const section = document.getElementById(categoryFilter);
+        if (section) {
+            section.scrollIntoView({ behavior: 'smooth' });
+        }
+    } else {
+        alert(`Found ${results.length} products!\n\n${results.map(p => p.name + " - ₹" + p.price).join("\n")}`);
+    }
+}
+
+// Copy coupon to clipboard
+function copyCoupon(couponCode) {
+    navigator.clipboard.writeText(couponCode).then(() => {
+        alert("Coupon code '" + couponCode + "' copied to clipboard! ✅\n\nUse it during checkout for your discount.");
+    }).catch(err => {
+        // Fallback for older browsers
+        const textArea = document.createElement("textarea");
+        textArea.value = couponCode;
+        document.body.appendChild(textArea);
+        textArea.select();
+        document.execCommand("copy");
+        document.body.removeChild(textArea);
+        alert("Coupon code '" + couponCode + "' copied to clipboard! ✅\n\nUse it during checkout for your discount.");
+    });
+}
+
+// Apply filters
+function applyFilters() {
+    searchProducts();
+}
+
+function addToCart(item, price) {
+    // Find product image from database
+    const product = allProducts.find(p => p.name === item);
+    const image = product ? product.img : 'default.jpg';
+    
+    cart.push({ item, price, image });
+    subtotal += price;
+    updateCart();
+}
+
+function updateCart() {
+    let cartList = document.getElementById("cartItems");
+    cartList.innerHTML = "";
+
+    cart.forEach((product, index) => {
+        // Find product details from allProducts
+        const productDetails = allProducts.find(p => p.name === product.item);
+        const category = productDetails ? productDetails.category.toUpperCase() : 'PRODUCT';
+        
+        let li = document.createElement("li");
+        li.className = "cart-item-container";
+        li.innerHTML = `
+            <div class="cart-item">
+                <img src="${product.image}" alt="${product.item}" class="cart-item-image">
+                <div class="cart-item-details">
+                    <h4 class="cart-item-name">${product.item}</h4>
+                    <p class="cart-item-category" style="color: #888; font-size: 12px;">Category: ${category}</p>
+                    <p class="cart-item-size" style="color: #666; font-size: 13px;">Size: ${product.size || '750ml'}</p>
+                    <p class="cart-item-price" style="color: rgb(55, 184, 0); font-weight: bold; font-size: 14px;">Price: ₹${product.price}</p>
+                </div>
+                <button class="remove-btn" onclick="removeFromCart(${index})">✕ Remove</button>
+            </div>
+        `;
+        cartList.appendChild(li);
+    });
+
+    document.getElementById("subtotal").innerText = subtotal;
+}
+
+function removeFromCart(index) {
+    subtotal -= cart[index].price;
+    cart.splice(index, 1);
+    updateCart();
+    alert('Product removed from cart!');
+}
+
+// Handle size selection and price update
+function updateSizePrice(productName) {
+    const sizeSelect = document.getElementById(`size-${productName.replace(/\s+/g, '-')}`);
+    const priceDisplay = document.getElementById(`price-${productName.replace(/\s+/g, '-')}`);
+    
+    if (sizeSelect && priceDisplay) {
+        const product = allProducts.find(p => p.name === productName);
+        if (product) {
+            const selectedSize = sizeSelect.value;
+            const price = product.sizes[selectedSize];
+            priceDisplay.textContent = `₹${price}`;
+        }
+    }
+}
+
+// Add to cart with size selection
+function addToCartWithSize(productName) {
+    const sizeSelect = document.getElementById(`size-${productName.replace(/\s+/g, '-')}`);
+    const product = allProducts.find(p => p.name === productName);
+    
+    if (!sizeSelect || !product) {
+        alert('Error: Product not found!');
+        return;
+    }
+    
+    const selectedSize = sizeSelect.value;
+    const price = product.sizes[selectedSize];
+    
+    if (!price) {
+        alert('Please select a size!');
+        return;
+    }
+    
+    // Add to cart with size information
+    cart.push({ 
+        item: productName, 
+        price: price, 
+        image: product.img,
+        size: selectedSize
+    });
+    subtotal += price;
+    updateCart();
+    alert(`✅ ${productName} (${selectedSize}) added to cart!`);
+}
+
+function proceedToCheckout() {
+    if (cart.length === 0) {
+        alert("Cart is empty! Add items before proceeding.");
+        return;
+    }
+    
+    // Hide cart and payment, show billing
+    document.getElementById("cart").style.display = "none";
+    const paymentSection = document.getElementById("payment");
+    if (paymentSection) {
+        paymentSection.style.display = "none";
+    }
+    document.getElementById("billing").style.display = "block";
+    
+    // Populate billing
+    populateBilling();
+    
+    // Scroll to billing section
+    document.getElementById("billing").scrollIntoView({ behavior: 'smooth' });
+}
+
+function continueShopping() {
+    // Hide billing, show cart
+    document.getElementById("billing").style.display = "none";
+    document.getElementById("cart").style.display = "block";
+    
+    // Scroll back to top
+    document.getElementById("cart").scrollIntoView({ behavior: 'smooth' });
+}
+
+function populateBilling() {
+    // Copy items to billing
+    let billingItems = document.getElementById("billingItems");
+    billingItems.innerHTML = "";
+    
+    cart.forEach((product, index) => {
+        // Find product details from allProducts
+        const productDetails = allProducts.find(p => p.name === product.item);
+        const category = productDetails ? productDetails.category.toUpperCase() : 'PRODUCT';
+        
+        let li = document.createElement("li");
+        li.className = "billing-item-container";
+        li.innerHTML = `
+            <div class="billing-item">
+                <img src="${product.image}" alt="${product.item}" class="billing-item-image">
+                <div class="billing-item-details">
+                    <h4 class="billing-item-name">${product.item}</h4>
+                    <p class="billing-item-category" style="color: #888; font-size: 12px;">Category: ${category}</p>
+                    <p class="billing-item-size" style="color: #666; font-size: 13px;">Size: ${product.size || '750ml'}</p>
+                    <p class="billing-item-price" style="color: rgb(55, 184, 0); font-weight: bold;">₹${product.price}</p>
+                </div>
+            </div>
+        `;
+        billingItems.appendChild(li);
+    });
+    
+    // Set subtotal
+    document.getElementById("billingSubtotal").innerText = subtotal;
+    
+    // Reset delivery charges to default
+    document.getElementById("deliveryOption").value = "standard";
+    deliveryCharge = 50;
+    
+    // Update all calculations
+    calculateBilling();
+}
+
+function updateDeliveryCharges() {
+    const option = document.getElementById("deliveryOption").value;
+    
+    if (option === "standard") {
+        deliveryCharge = 50;
+    } else if (option === "express") {
+        deliveryCharge = 150;
+    } else if (option === "premium") {
+        deliveryCharge = 250;
+    }
+    
+    calculateBilling();
+}
+
+function updateDonation() {
+    const selectedRadio = document.querySelector('input[name="donation"]:checked');
+    const value = selectedRadio.value;
+    
+    if (value === "custom") {
+        donationAmount = parseFloat(document.getElementById("customDonation").value) || 0;
+    } else {
+        donationAmount = parseFloat(value);
+    }
+    
+    calculateBilling();
+}
+
+function calculateBilling() {
+    // Calculate GST on subtotal + delivery
+    const gstBase = subtotal + deliveryCharge;
+    const gst = Math.round(gstBase * gstRate);
+    
+    // Total before donation
+    const totalBeforeDonation = subtotal + deliveryCharge + gst;
+    
+    // Final total with donation
+    const finalTotal = totalBeforeDonation + donationAmount;
+    
+    // Update display
+    document.getElementById("deliveryCharges").innerText = deliveryCharge;
+    document.getElementById("gstAmount").innerText = gst;
+    document.getElementById("totalAmount").innerText = totalBeforeDonation;
+    document.getElementById("donationDisplay").innerText = "Donation: ₹" + donationAmount;
+    document.getElementById("finalTotalAmount").innerText = finalTotal;
+}
+
+function backToCart() {
+    // Show cart, hide billing and payment
+    document.getElementById("billing").style.display = "none";
+    document.getElementById("cart").style.display = "block";
+    const paymentSection = document.getElementById("payment");
+    if (paymentSection) {
+        paymentSection.style.display = "block";
+    }
+    
+    // Scroll to cart section
+    document.getElementById("cart").scrollIntoView({ behavior: 'smooth' });
+}
+
+function proceedToPayment() {
+    const finalAmount = parseInt(document.getElementById("finalTotalAmount").innerText);
+    const paymentMethod = prompt("Select Payment Method:\n1. UPI\n2. Credit/Debit Card\n3. Net Banking\n4. Cash on Delivery\n\nEnter 1-4:");
+    
+    if (paymentMethod) {
+        const methods = ["UPI", "Credit/Debit Card", "Net Banking", "Cash on Delivery"];
+        const selectedMethod = methods[paymentMethod - 1];
+        
+        if (selectedMethod) {
+            alert("Order Summary:\n" +
+                  "Subtotal: ₹" + subtotal + "\n" +
+                  "Delivery: ₹" + deliveryCharge + "\n" +
+                  "GST (5%): ₹" + document.getElementById("gstAmount").innerText + "\n" +
+                  "Donation: ₹" + donationAmount + "\n" +
+                  "---\n" +
+                  "Final Amount: ₹" + finalAmount + "\n\n" +
+                  "Payment Method: " + selectedMethod + "\n\n" +
+                  "Thank you for your order!");
+            
+            // Reset for new order
+            cart = [];
+            subtotal = 0;
+            donationAmount = 0;
+            updateCart();
+            backToCart();
+        }
+    }
+}
+
+// Toggle More Page
+function toggleMorePage() {
+    const morePage = document.getElementById('more-page');
+    morePage.classList.toggle('active');
+}
+
+// Close More page when clicking outside the container
+document.addEventListener('click', function(event) {
+    const morePage = document.getElementById('more-page');
+    if (morePage && event.target === morePage) {
+        morePage.classList.remove('active');
+    }
+});
+
+// Initialize on page load
+window.addEventListener('load', function() {
+    checkAutoLogin();
+});

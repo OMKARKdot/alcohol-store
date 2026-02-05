@@ -1,0 +1,14 @@
+{
+  "name": "alcohol-store",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "node backend/server.js",
+    "dev": "cd backend && npm run dev",
+    "build": "echo 'No build step required'",
+    "install-backend": "cd backend && npm install"
+  },
+  "engines": {
+    "node": "24.x"
+  }
+}

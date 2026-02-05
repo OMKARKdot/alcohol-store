@@ -1,0 +1,91 @@
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #ffffff;
+}
+
+/* NAVBAR */
+.navbar {
+    background: #fc4c00;
+    color: #000000;
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.navbar a {
+    color: #ffffff;
+    margin-left: 20px;
+    text-decoration: none;
+}
+
+/* HERO */
+.hero {
+   color: rgb(0, 0, 0);
+    text-align: center;
+    color: rgb(255, 0, 0);
+    
+    padding: 20px 10px;
+}
+
+
+
+/* CATEGORY */
+.category {
+      background-image: url('walpaper.jpg.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+
+}
+
+
+
+/* PRODUCT CARD */
+.card
+ {  display: inline-block;
+     margin-right: 20px;
+      border: 1px solid #ccc; 
+      padding: 10px; width: 150px; 
+     }
+      .card img { width: 100%; /* makes image fit card width */
+         height: 200px; /* fixed height */
+          object-fit: cover; /* crops image to fill space */
+           border-radius: 0px; }
+
+.card button {
+    background: #ff5722;
+    color: white;
+    border: none;
+    padding: 10px;
+    width: 100%;
+    cursor: pointer;
+}
+
+/* CART */
+.cart {
+    background: white;
+    padding: 30px;
+    margin: 20px;
+    border-radius: 10px;
+}
+
+/* PAYMENT */
+.payment {
+    background: #fff;
+    padding: 30px;
+    margin: 20px;
+    border-radius: 10px;
+}
+
+.pay-btn {
+    background: green;
+    color: white;
+    padding: 12px;
+    border: none;
+    width: 200px;
+    cursor: pointer;
+}
